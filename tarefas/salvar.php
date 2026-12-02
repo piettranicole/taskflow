@@ -11,7 +11,7 @@ $d = [
     $_POST['categoria'] ?? 'Geral',
     $_POST['prazo'] ?? date('Y-m-d'),
     $_POST['prioridade'] ?? 'Média',
-    $_POST['status'] ?? 'Pendente'
+    trim($_POST['status'] ?? 'Pendente')
 ];
 
 if ($d[0] === '') {
@@ -20,13 +20,25 @@ if ($d[0] === '') {
 }
 
 if ($id > 0) {
-    $q = $pdo->prepare('UPDATE tarefas SET titulo=?, descricao=?, responsavel=?, categoria=?, prazo=?, prioridade=?, status=? WHERE id=?');
+    $q = $pdo->prepare(
+        'UPDATE tarefas
+         SET titulo=?, descricao=?, responsavel=?,
+         categoria=?, prazo=?, prioridade=?, status=?
+         WHERE id=?'
+    );
+
     $q->execute([
         $d[0], $d[1], $d[2], $d[3],
         $d[4], $d[5], $d[6], $id
     ]);
+
 } else {
-    $q = $pdo->prepare('INSERT INTO tarefas (titulo, descricao, responsavel, categoria, prazo, prioridade, status) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    $q = $pdo->prepare(
+        'INSERT INTO tarefas
+         (titulo, descricao, responsavel, categoria, prazo, prioridade, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?)'
+    );
+
     $q->execute($d);
 }
 
