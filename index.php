@@ -37,6 +37,7 @@ require 'includes/header.php'; ?><div class="head">
                     <td><?= $t['prioridade'] ?></td>
                     <td><?= $t['status'] ?></td>
                 </tr><?php endforeach; ?>
+                <a href="excluir.php?id=<?= $t['id'] ?>" onclick="return confirm('Tem certeza que deseja excluir esta tarefa?')">Excluir</a>
         </table>
     </div>
 </section>
